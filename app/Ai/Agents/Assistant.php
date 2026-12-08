@@ -10,9 +10,13 @@ use Laravel\Ai\Contracts\Tool;
 use Laravel\Ai\Promptable;
 use Laravel\Ai\Providers\Tools\ProviderTool;
 use Stringable;
+use App\Ai\Tools\EmployeeCountTool;
+use App\Ai\Tools\EmployeeListTool;
+use App\Models\User;
 
 class Assistant implements Agent, Conversational, HasTools
 {
+    public function __construct(protected User $user) {}
     use Promptable, RemembersConversations;
 
     /**
@@ -32,8 +36,6 @@ class Assistant implements Agent, Conversational, HasTools
      */
     public function tools(): iterable
     {
-        return [
-            //
-        ];
+        return [new EmployeeCountTool, new EmployeeListTool];
     }
 }
